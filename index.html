@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Γιάννης & Δήμητρα — 10 Ιουλίου 2027</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts με ελληνική υποστήριξη -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: clamp(0.75rem, 2.2vh, 1.5rem) clamp(0.75rem, 3vw, 1.5rem);
+            box-sizing: border-box;
+        }
+
+        /* Classic Editorial Theme */
+        :root {
+            --bg-main: #FAF9F6;
+            --bg-card: #FFFFFF;
+            --text-primary: #1F1F1D;
+            --text-secondary: #5E5E57;
+            --accent: #9A8258;
+            --border-color: #E4E0D8;
+            --btn-bg: #1F1F1D;
+            --btn-text: #FAF9F6;
+            --font-heading: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+            --font-body: 'Inter', -apple-system, sans-serif;
+            --radius: 0.25rem;
+            --card-border-width: 1px;
+            --heading-tracking: 0.03em;
+        }
+
+        /* Strict Zero-Scroll Viewport */
+        html, body {
+            height: 100dvh;
+            width: 100%;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            background-color: var(--bg-main);
+            color: var(--text-primary);
+            font-family: var(--font-body);
+            transition: background-color var(--transition-speed) ease, color var(--transition-speed) ease;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        h1, h2, h3, .font-heading {
+            font-family: var(--font-heading);
+            letter-spacing: var(--heading-tracking);
+            transition: font-family var(--transition-speed) ease, color var(--transition-speed) ease;
+        }
+
+        .theme-card {
+            background-color: var(--bg-card);
+            border: var(--card-border-width) solid var(--border-color);
+            border-radius: var(--radius);
+            transition: all var(--transition-speed) ease;
+        }
+
+        .theme-border {
+            border-color: var(--border-color);
+            transition: border-color var(--transition-speed) ease;
+        }
+
+        .theme-accent {
+            color: var(--accent);
+            transition: color var(--transition-speed) ease;
+        }
+
+        .theme-muted {
+            color: var(--text-secondary);
+            transition: color var(--transition-speed) ease;
+        }
+
+        .theme-btn {
+            background-color: var(--btn-bg);
+            color: var(--btn-text);
+            border-radius: var(--radius);
+            transition: all 0.2s ease;
+        }
+
+        .theme-btn:hover {
+            opacity: 0.9;
+        }
+
+        .theme-btn:active {
+            transform: scale(0.98);
+        }
+
+        .theme-btn-outline {
+            background-color: transparent;
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            transition: all 0.2s ease;
+        }
+
+        .theme-btn-outline:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        /* Hide scrollbars inside navs if narrow */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Fluid Typography helpers */
+        .fluid-title {
+            font-size: clamp(2rem, 6vw, 3.25rem);
+            line-height: 1.06;
+        }
+        .fluid-subtitle {
+            font-size: clamp(0.85rem, 2.2vw, 1.15rem);
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Main Centered Single-Page Card (Zero Scroll) -->
+    <main class="theme-card w-full max-w-2xl flex-1 min-h-0 my-2.5 sm:my-4 flex flex-col justify-center gap-3 sm:gap-5 items-center text-center overflow-hidden px-4 py-4 sm:px-8 sm:py-6">
+        
+        <!-- Couple & Date Header -->
+        <div class="shrink-0 flex flex-col items-center">
+            <p class="text-[10px] sm:text-xs uppercase tracking-[0.28em] theme-accent font-medium mb-1.5 sm:mb-2">
+                Σας προσκαλούμε στον γάμο μας
+            </p>
+            <h1 class="fluid-title font-normal">
+                Γιάννης <span class="theme-accent italic font-light">&amp;</span> Δήμητρα
+            </h1>
+            <div class="w-10 h-[1px] mx-auto my-1.5 sm:my-2" style="background-color: var(--accent);"></div>
+            <p class="fluid-subtitle font-heading tracking-[0.14em] uppercase">
+                10 Ιουλίου 2027
+            </p>
+        </div>
+
+        <!-- Compact Live Countdown Strip -->
+        <div class="shrink-0 w-full max-w-xs sm:max-w-sm grid grid-cols-4 gap-1.5 sm:gap-2 py-1.5 sm:py-2 px-2.5 sm:px-3 border theme-border" style="border-radius: var(--radius);">
+            <div>
+                <div id="cd-days" class="text-lg sm:text-2xl font-heading leading-none">00</div>
+                <div class="text-[9px] uppercase tracking-wider theme-muted mt-0.5">Ημέρες</div>
+            </div>
+            <div>
+                <div id="cd-hours" class="text-lg sm:text-2xl font-heading leading-none">00</div>
+                <div class="text-[9px] uppercase tracking-wider theme-muted mt-0.5">Ώρες</div>
+            </div>
+            <div>
+                <div id="cd-mins" class="text-lg sm:text-2xl font-heading leading-none">00</div>
+                <div class="text-[9px] uppercase tracking-wider theme-muted mt-0.5">Λεπτά</div>
+            </div>
+            <div>
+                <div id="cd-secs" class="text-lg sm:text-2xl font-heading leading-none">00</div>
+                <div class="text-[9px] uppercase tracking-wider theme-muted mt-0.5">Δευτ.</div>
+            </div>
+        </div>
+
+        <!-- Two Locations (Stacked on mobile, Side-by-side on desktop) -->
+        <div class="w-full grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-3">
+            
+            <!-- Church Card -->
+            <article class="border theme-border p-2.5 sm:p-4 flex flex-col items-center justify-between gap-1.5 sm:gap-2" style="border-radius: var(--radius);">
+                <div class="flex flex-col items-center gap-1">
+                    <div class="flex items-center gap-1.5 text-[10px] uppercase tracking-[0.2em] theme-accent font-medium">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M12 3v18m-5-13h10"></path>
+                        </svg>
+                        <span>Μυστήριο</span>
+                    </div>
+                    <h2 class="text-base sm:text-lg font-heading font-normal leading-snug">
+                        Ιερός Ναός Αγίου Νικολάου
+                    </h2>
+                    <p class="text-[11px] sm:text-xs theme-muted">Μπούρτζι Ευβοίας</p>
+                </div>
+                <a href="https://www.google.com/maps/search/?api=1&query=Ιερός+Ναός+Αγίου+Νικολάου+Μπούρτζι+Ευβοίας" target="_blank" rel="noopener noreferrer"
+                   class="theme-btn mt-1 w-full py-1.5 sm:py-2 px-3 text-[10px] sm:text-[11px] uppercase tracking-widest font-medium inline-flex items-center justify-center gap-1.5">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                    </svg>
+                    Χάρτης
+                </a>
+            </article>
+
+            <!-- Reception Card -->
+            <article class="border theme-border p-2.5 sm:p-4 flex flex-col items-center justify-between gap-1.5 sm:gap-2" style="border-radius: var(--radius);">
+                <div class="flex flex-col items-center gap-1">
+                    <div class="flex items-center gap-1.5 text-[10px] uppercase tracking-[0.2em] theme-accent font-medium">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M21 15.546c-.523 0-1.046.151-1.5.454a2.704 2.704 0 01-3 0 2.704 2.704 0 00-3 0 2.704 2.704 0 01-3 0 2.704 2.704 0 00-3 0 2.704 2.704 0 01-3 0 2.701 2.701 0 00-1.5-.454M9 6v2m3-2v2m3-2v2M9 3h.01M12 3h.01M15 3h.01M21 21v-7a2 2 0 00-2-2H5a2 2 0 00-2 2v7h18zm-3-9v-2a2 2 0 00-2-2H8a2 2 0 00-2 2v2h12z"></path>
+                        </svg>
+                        <span>Δεξίωση</span>
+                    </div>
+                    <h2 class="text-base sm:text-lg font-heading font-normal leading-snug">
+                        Κτήμα Ζέφυρος
+                    </h2>
+                    <p class="text-[11px] sm:text-xs theme-muted">Νέα Αρτάκη</p>
+                </div>
+                <a href="https://www.google.com/maps/search/?api=1&query=Κτήμα+Ζέφυρος+Νέα+Αρτάκη" target="_blank" rel="noopener noreferrer"
+                   class="theme-btn mt-1 w-full py-1.5 sm:py-2 px-3 text-[10px] sm:text-[11px] uppercase tracking-widest font-medium inline-flex items-center justify-center gap-1.5">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                    </svg>
+                    Χάρτης
+                </a>
+            </article>
+
+        </div>
+
+    </main>
+
+    <script>
+        // Live Countdown to July 10, 2027 19:00 EEST
+        function updateCountdown() {
+            const targetDate = new Date('2027-07-10T19:00:00+03:00').getTime();
+            const now = new Date().getTime();
+            const diff = targetDate - now;
+
+            if (diff <= 0) {
+                document.getElementById('cd-days').textContent = '00';
+                document.getElementById('cd-hours').textContent = '00';
+                document.getElementById('cd-mins').textContent = '00';
+                document.getElementById('cd-secs').textContent = '00';
+                return;
+            }
+
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const secs = Math.floor((diff % (1000 * 60)) / 1000);
+
+            document.getElementById('cd-days').textContent = String(days).padStart(2, '0');
+            document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+            document.getElementById('cd-mins').textContent = String(mins).padStart(2, '0');
+            document.getElementById('cd-secs').textContent = String(secs).padStart(2, '0');
+        }
+
+        window.onload = function() {
+            updateCountdown();
+            setInterval(updateCountdown, 1000);
+        };
+    </script>
+</body>
+</html>
